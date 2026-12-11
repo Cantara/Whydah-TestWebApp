@@ -1,1 +1,6 @@
-0XTxwi74RunP6qxrc1TINJw1sTg8YUu0Rpee8MJMjuiZlcqBvWYxFkdIbN/PsB7D9E0rYvF5OY9lDxxdgbQJDw==
+{
+  "key_id": "cantara-repos-2026",
+  "algorithm": "EdDSA",
+  "public_key": "MCowBQYDK2VwAyEAuipgusnqU9vjf3p2yPVLD/DmERT6tBbLOqEETdxAhMU=",
+  "signature": "MgvOkBfDMHiO3rHW/CmkVSSqumyYpd6cvxMe3Ad5FKQVeK11MQbBCEFSerVrWyzh/vuvgko6YNSbZZsCorwaCA=="
+}
