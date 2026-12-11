@@ -28,11 +28,197 @@ units:
   - id: sso-integration
     name: SSO Integration
     type: component
-    description: SSO login and logout flow demonstration using the Whydah Java SDK.
+    description: >
+      SSO login and logout flow demonstration. Hand-rolled HTTP+XML calls against
+      the Whydah token service (no Whydah-Java-SDK dependency) — see the
+      whydah-testwebapp-raw-protocol-not-sdk skill.
   - id: protected-resources
     name: Protected Resources
     type: component
     description: Example pages protected by role-based access control to validate authorisation.
+
+  # Repo-local Claude Code skills (.claude/skills/). These are agent-facing
+  # procedural units, declared with kind: skill per the Cantara/KCP convention
+  # used across kcp-memory, kcp-forge, kcp-agent, pi-kcp, etc.
+  - id: whydah-testwebapp-raw-protocol-not-sdk
+    path: .claude/skills/whydah-testwebapp-raw-protocol-not-sdk/SKILL.md
+    kind: skill
+    intent: "Does Whydah-TestWebApp depend on Whydah-Java-SDK, or does it hand-roll the SSO protocol itself?"
+    scope: project
+    audience: [agent]
+    triggers: [SDK, Whydah-Java-SDK, raw protocol, SSOHelper, XpathHelper]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.raw-protocol-not-sdk"]
+    content_hash:
+      algorithm: sha256
+      value: "5bd5fe6d972f085f4792e4bddf2f3e0a9d4b05edc15c5ef9ca6780f845f6162c"
+
+  - id: whydah-testwebapp-sso-handshake-and-response-bug
+    path: .claude/skills/whydah-testwebapp-sso-handshake-and-response-bug/SKILL.md
+    kind: skill
+    intent: "What does SSOHelper's logon/token handshake do, and what response-reading bug do all three of its calls share?"
+    scope: project
+    audience: [agent]
+    triggers: [SSOHelper, response bug, EntityUtils, logonApplication, usertoken]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.sso-handshake-and-response-bug"]
+    content_hash:
+      algorithm: sha256
+      value: "bf17d867bc74eac9dc6e6990bc6847e578572ac29d08ea2abe0080ca3f23df8a"
+
+  - id: whydah-testwebapp-local-dev-stack-topology
+    path: .claude/skills/whydah-testwebapp-local-dev-stack-topology/SKILL.md
+    kind: skill
+    intent: "What other Whydah services must be running, and on which ports, for TestWebApp to complete a login locally?"
+    scope: project
+    audience: [agent]
+    triggers: [ports, 9990, 9997, 9998, SSOLoginWebApp, SecurityTokenService, IAM_MODE, IAM_CONFIG]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep, Bash]
+      capabilities: ["testwebapp.local-dev-stack-topology"]
+    content_hash:
+      algorithm: sha256
+      value: "44d079b4f77d2fd4153931a1826b1e7a86d0ef4647f8e1dceefb1937553898ab"
+
+  - id: whydah-testwebapp-adding-real-tests
+    path: .claude/skills/whydah-testwebapp-adding-real-tests/SKILL.md
+    kind: skill
+    intent: "Why can't CookieTest/EnvironmentTest ever fail, and how do I write a test that actually exercises LoginController/SSOHelper?"
+    scope: project
+    audience: [agent]
+    triggers: [tests, CookieTest, EnvironmentTest, CI, test coverage]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep, Edit, Write, Bash]
+      capabilities: ["testwebapp.adding-real-tests"]
+    content_hash:
+      algorithm: sha256
+      value: "5c361abb340cbc0d7465015fd8ab90b15d155c1d5eda18b60cc660f31fe22a0a"
+
+  - id: whydah-testwebapp-kcp-manifest-drift-check
+    path: .claude/skills/whydah-testwebapp-kcp-manifest-drift-check/SKILL.md
+    kind: skill
+    intent: "Is this repo's knowledge.yaml/llms.txt trustworthy, and why do they disagree about the KCP manifest version and URL?"
+    scope: project
+    audience: [agent]
+    triggers: [knowledge.yaml, llms.txt, KCP manifest, drift, signature]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep, Bash]
+      capabilities: ["testwebapp.kcp-manifest-drift-check"]
+    content_hash:
+      algorithm: sha256
+      value: "68612e9e9af2524c0207ab345e8ca779c7092ff67b7a580da04b3bc83d0f4f8f"
+
+  - id: whydah-testwebapp-config-modes-and-overrides
+    path: .claude/skills/whydah-testwebapp-config-modes-and-overrides/SKILL.md
+    kind: skill
+    intent: "How does TestWebApp pick its properties file at boot via IAM_MODE/IAM_CONFIG, and which modes actually exist?"
+    scope: project
+    audience: [agent]
+    triggers: [IAM_MODE, IAM_CONFIG, ApplicationMode, AppConfig, PROD]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.config-modes-and-overrides"]
+    content_hash:
+      algorithm: sha256
+      value: "6d45417ebf0651e68ad1ed2154c1d1de4ab496a4a71b7ab974007a21fb2f1a40"
+
+  - id: whydah-testwebapp-cookie-session-pattern
+    path: .claude/skills/whydah-testwebapp-cookie-session-pattern/SKILL.md
+    kind: skill
+    intent: "How do LoginController/RequestHelper read, write and clear the test_whydahusertoken cookie, and where do the two clearing paths disagree?"
+    scope: project
+    audience: [agent]
+    triggers: [cookie, session, test_whydahusertoken, RequestHelper, logout]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.cookie-session-pattern"]
+    content_hash:
+      algorithm: sha256
+      value: "35b3e64a7cc155e1a60f51c2341810f47054b8bf4f1ac2cc770610493f4c7955"
+
+  - id: whydah-testwebapp-embedded-jetty-spring-mvc-wiring
+    path: .claude/skills/whydah-testwebapp-embedded-jetty-spring-mvc-wiring/SKILL.md
+    kind: skill
+    intent: "How does ServerRunner wire up embedded Jetty, Spring's DispatcherServlet, and FreeMarker view resolution?"
+    scope: project
+    audience: [agent]
+    triggers: [Jetty, Spring MVC, DispatcherServlet, mvc-config.xml, FreeMarker, RequestMapping]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.embedded-jetty-spring-mvc-wiring"]
+    content_hash:
+      algorithm: sha256
+      value: "3b754a368ac962471ce03363b69fd9e090e87d1804459ac9beec668ad6170411"
+
+  - id: whydah-testwebapp-implementation-examples-catalog
+    path: .claude/skills/whydah-testwebapp-implementation-examples-catalog/SKILL.md
+    kind: skill
+    intent: "What does each platform snippet under ImplementationExamples/ demonstrate, and is any of it built or tested?"
+    scope: project
+    audience: [agent]
+    triggers: [ImplementationExamples, JavaScript, Django, SharePoint, Spring Security, PhoneGap]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.implementation-examples-catalog"]
+    content_hash:
+      algorithm: sha256
+      value: "789e2c6860dd372779487cf7b7314eeafb6ddbe192e288fc248a94f6e71dd8f6"
+
+  - id: whydah-testwebapp-login-flow-decision-logic
+    path: .claude/skills/whydah-testwebapp-login-flow-decision-logic/SKILL.md
+    kind: skill
+    intent: "What does every branch of LoginController.hello() actually do, and why can't the userToken.length() > 10 gate distinguish a valid user?"
+    scope: project
+    audience: [agent]
+    triggers: [LoginController, hello, userticket, cookie resolution, branching]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.login-flow-decision-logic"]
+    content_hash:
+      algorithm: sha256
+      value: "02f46240748efaa91e917afff24e339db1969bbc225cc62194e65a4d0843598c"
+
+  - id: whydah-testwebapp-build-package-and-legacy-deploy
+    path: .claude/skills/whydah-testwebapp-build-package-and-legacy-deploy/SKILL.md
+    kind: skill
+    intent: "How does pom.xml turn into a runnable artifact, and how do the legacy update-service.sh/start-service.sh scripts deploy it?"
+    scope: project
+    audience: [agent]
+    triggers: [maven-shade-plugin, exec-maven-plugin, update-service.sh, start-service.sh, deploy]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep, Bash]
+      capabilities: ["testwebapp.build-package-and-legacy-deploy"]
+    content_hash:
+      algorithm: sha256
+      value: "95716d40123a17e0fc9d2f19950233db3c6d351c7de5d427ba6eb8c1317fcbfa"
+
+  - id: whydah-testwebapp-xpath-token-field-reference
+    path: .claude/skills/whydah-testwebapp-xpath-token-field-reference/SKILL.md
+    kind: skill
+    intent: "What fields does XpathHelper actually read from usertoken/applicationtoken XML, and what does the real token schema look like?"
+    scope: project
+    audience: [agent]
+    triggers: [XpathHelper, usertoken, applicationtoken, XML schema]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      capabilities: ["testwebapp.xpath-token-field-reference"]
+    content_hash:
+      algorithm: sha256
+      value: "09c36554c8d67cf30061294b96125badbac761dd399c2a2c35e1e7f152da04c5"
 
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
